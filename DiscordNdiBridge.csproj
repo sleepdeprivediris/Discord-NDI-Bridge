@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);DV2001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DisCatSharp" Version="10.7.1-nightly-039" />
+    <PackageReference Include="DisCatSharp.Voice" Version="10.7.1-nightly-039" />
+    <PackageReference Include="DisCatSharp.Voice.Natives" Version="10.7.1-nightly-039" />
+    <PackageReference Include="DisCatSharp.ApplicationCommands" Version="10.7.1-nightly-039" />
+  </ItemGroup>
+
+  <!-- Ship the NDI runtime DLL next to the exe (it sits in the project folder). -->
+  <ItemGroup>
+    <None Include="Processing.NDI.Lib.x64.dll" Condition="Exists('Processing.NDI.Lib.x64.dll')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

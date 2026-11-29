@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Native DLLs you copy in locally (NDI is not redistributed here; libsodium workaround)
+*.dll
+
+# Never commit secrets or logs
+*.log
+.env
+settings.json
