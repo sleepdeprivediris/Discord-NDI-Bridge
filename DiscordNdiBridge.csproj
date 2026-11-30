@@ -13,10 +13,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DisCatSharp" Version="10.7.1-nightly-039" />
-    <PackageReference Include="DisCatSharp.Voice" Version="10.7.1-nightly-039" />
-    <PackageReference Include="DisCatSharp.Voice.Natives" Version="10.7.1-nightly-039" />
-    <PackageReference Include="DisCatSharp.ApplicationCommands" Version="10.7.1-nightly-039" />
+    <PackageReference Include="DisCatSharp" Version="10.7.1-nightly-040" />
+    <PackageReference Include="DisCatSharp.Voice" Version="10.7.1-nightly-040" />
+    <PackageReference Include="DisCatSharp.Voice.Natives" Version="10.7.1-nightly-040" />
+    <PackageReference Include="DisCatSharp.ApplicationCommands" Version="10.7.1-nightly-040" />
   </ItemGroup>
 
   <!-- Ship the NDI runtime DLL next to the exe (it sits in the project folder). -->

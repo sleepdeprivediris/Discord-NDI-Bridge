@@ -33,11 +33,7 @@ dotnet publish -c Release -r win-x64 --self-contained false -o publish
 Keep the whole `publish` folder together: the native voice libraries (`libopus`, `libsodium`, `libdave`) are loaded from it.
 If `Processing.NDI.Lib.x64.dll` is placed in the project folder, it is copied to the output; otherwise it is loaded from the NDI Runtime (`%NDILIB_REDIST_FOLDER%`).
 
-### Known issue: libsodium (temporary)
-
-Some `DisCatSharp.Voice.Natives` builds ship a **debug** `libsodium.dll` for Windows, which only loads on PCs with Visual Studio's C++ tools installed. Symptom: the bot shows up in the voice channel but the app stays on "Joining…".
-Workaround until a fixed natives package is released: download the official `libsodium-x.y.z-msvc.zip` from [download.libsodium.org](https://download.libsodium.org/libsodium/releases/), take `x64\Release\v14x\dynamic\libsodium.dll` and copy it next to `DiscordNdiBridge.exe`.
-Tracking: [DisCatSharp#945](https://github.com/Aiko-IT-Systems/DisCatSharp/issues/945).
+Uses DisCatSharp `10.7.1-nightly-040` or newer. Older builds shipped a debug `libsodium.dll` for Windows that made the app hang on "Joining…" (see [DisCatSharp#945](https://github.com/Aiko-IT-Systems/DisCatSharp/issues/945)).
 
 ## Use
 
