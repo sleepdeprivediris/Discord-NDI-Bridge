@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 
 // Minimal NDI audio-sender bindings (NDI SDK 6 runtime: Processing.NDI.Lib.x64.dll).
-// The DLL is installed with NDI Tools / the NDI Runtime; its folder is in %NDILIB_REDIST_FOLDER%.
+// The DLL is installed with NDI Tools / the NDI Runtime (%NDI_RUNTIME_DIR_V6%) or the SDK (%NDILIB_REDIST_FOLDER%).
 static class Ndi
 {
     const string Lib = "ndi";
@@ -18,10 +18,18 @@ static class Ndi
         if (name != Lib) return IntPtr.Zero;
         const string dll = "Processing.NDI.Lib.x64.dll";
 
-        var redist = Environment.GetEnvironmentVariable("NDILIB_REDIST_FOLDER");
-        if (!string.IsNullOrEmpty(redist))
+        // Next to the exe first, then wherever NDI Tools / the NDI Runtime / the SDK installed it.
+        string?[] folders =
+        [
+            AppContext.BaseDirectory,
+            Environment.GetEnvironmentVariable("NDI_RUNTIME_DIR_V6"),
+            Environment.GetEnvironmentVariable("NDI_RUNTIME_DIR_V5"),
+            Environment.GetEnvironmentVariable("NDILIB_REDIST_FOLDER"),
+        ];
+        foreach (var folder in folders)
         {
-            var full = Path.Combine(redist, dll);
+            if (string.IsNullOrEmpty(folder)) continue;
+            var full = Path.Combine(folder, dll);
             if (File.Exists(full) && NativeLibrary.TryLoad(full, out var h1)) return h1;
         }
         if (NativeLibrary.TryLoad(dll, out var h2)) return h2;

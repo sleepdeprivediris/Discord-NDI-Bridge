@@ -10,7 +10,15 @@ In OBS (with [DistroAV](https://github.com/DistroAV/DistroAV)) you can then add 
 
 > **Consent:** everyone in the voice channel should know their voice is being captured and streamed. Discord's developer policies require it.
 
-## Requirements
+## Install (no coding needed)
+
+1. Download `DiscordNdiBridge-Setup-x.y.z.exe` from the [Releases](https://github.com/sleepdeprivediris/Discord-NDI-Bridge/releases) page and run it. No admin rights needed, and .NET is included.
+2. Install [NDI Tools](https://ndi.video/tools/) (free) if you do not have it yet. The installer reminds you if it is missing.
+3. Set up a Discord bot (below), then start **Discord NDI Bridge** from the Start menu.
+
+Windows SmartScreen may warn about an unknown publisher because the installer is not code-signed. Click **More info → Run anyway**.
+
+## Requirements (to build from source)
 
 - Windows 10/11 x64
 - [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download) (or the SDK to build)
@@ -25,6 +33,10 @@ In OBS (with [DistroAV](https://github.com/DistroAV/DistroAV)) you can then add 
 3. OAuth2 → URL Generator: tick **bot** and **applications.commands**, then the permissions **View Channels**, **Connect** and **Speak**. Open the generated link and add the bot to your server.
 
 ## Build
+
+To build the installer yourself: install [Inno Setup 6](https://jrsoftware.org/isdl.php), then run `powershell -ExecutionPolicy Bypass -File .\build-installer.ps1`. The setup file appears in `installer\`.
+
+To build just the app:
 
 ```powershell
 dotnet publish -c Release -r win-x64 --self-contained false -o publish
